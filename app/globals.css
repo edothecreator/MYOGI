@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #0A0705;
+  --color-deep-ink: #120E0A;
+  --color-lacquer: #1C1410;
+  --color-ember: #C4391A;
+  --color-gold-leaf: #C8963E;
+  --color-jade: #3D7A5F;
+  --color-cream: #F5EDD8;
+  --color-muted: #8A7A6A;
+  --color-line: #2A1F18;
+
+  --font-display: var(--font-shippori), serif;
+  --font-body: var(--font-outfit), sans-serif;
+  --font-accent: var(--font-dm-serif), serif;
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-void);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+}
+
+/* Grain texture overlay - lightweight version */
+.grain-overlay {
+  position: relative;
+}
+.grain-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Gold leaf flecks - simplified */
+.gold-flecks {
+  position: relative;
+}
+
+/* Seigaiha pattern */
+.seigaiha-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Cpath d='M0 40 C20 40 20 20 40 20 C60 20 60 40 80 40' fill='none' stroke='%23C8963E' stroke-width='0.5' opacity='0.08'/%3E%3C/svg%3E");
+}
+
+/* Red line separator */
+.red-line {
+  height: 2px;
+  background-color: var(--color-ember);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-line);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted);
+}
+
+/* Carousel scroll snap */
+.carousel-scroll {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.carousel-scroll > * {
+  scroll-snap-align: start;
+}
+
+/* Menu tabs horizontal scroll on mobile */
+.tabs-scroll {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tabs-scroll > * {
+  scroll-snap-align: center;
+}
